@@ -3,8 +3,8 @@ from flask import Flask
 
 
 from config import Config
-from app.extensions import cors
-from app.routes.health_routes import health_bp
+from app.extensions import cors, db, migrate
+
 
 
 def create_app():
@@ -30,6 +30,17 @@ def create_app():
         }
     )
 
+    # Initialize database
+    db.init_app(app)
+
+    # Initialize migrations
+    migrate.init_app(app, db)
+
+    # Import models so migrations can detect them
+    from app import models
+
+    # Register routes
+    from app.routes.health_routes import health_bp
     # Register blueprints
     app.register_blueprint(health_bp)
 
