@@ -11,3 +11,4 @@ class Config:
     )
 
     DEBUG = os.getenv("DEBUG", "True") == "True"
+ 
