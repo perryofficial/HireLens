@@ -3,7 +3,7 @@ from flask import Flask
 
 
 from config import Config
-from app.extensions import cors, db, migrate
+from app.extensions import cors, db, migrate ,jwt
 
 
 
@@ -35,13 +35,15 @@ def create_app():
 
     # Initialize migrations
     migrate.init_app(app, db)
-
+    jwt.init_app(app)
     # Import models so migrations can detect them
     from app import models
 
     # Register routes
     from app.routes.health_routes import health_bp
+    from app.auth.routes import auth_bp
+
     # Register blueprints
     app.register_blueprint(health_bp)
-
+    app.register_blueprint(auth_bp)
     return app
